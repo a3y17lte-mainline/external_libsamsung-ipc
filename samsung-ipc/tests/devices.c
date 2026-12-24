@@ -61,6 +61,10 @@ int test_device_match(__attribute__((unused)) struct ipc_client *client)
 {
 	/* As in /proc/device-tree/compatible: NUL separated, NUL at the end */
 	static const char a3[] = "samsung,a3y17lte\0samsung,exynos7870";
+	static const char tab[] =
+		"samsung,gtaxllte\0samsung,gtaxlwifi\0samsung,exynos7870";
+	/* The Wi-Fi model has no modem */
+	static const char wifi[] = "samsung,gtaxlwifi\0samsung,exynos7870";
 	static const char other[] = "samsung,j5y17lte\0samsung,exynos7870";
 	static const char cut[] = "samsung,a3y17l";
 	int rc = -1;
@@ -71,6 +75,8 @@ int test_device_match(__attribute__((unused)) struct ipc_client *client)
 	CHECK(ipc_device_match("i9300", a3, sizeof(a3)) == -1);
 
 	CHECK(ipc_device_match(NULL, a3, sizeof(a3)) == index_of("a3y17lte"));
+	CHECK(ipc_device_match(NULL, tab, sizeof(tab)) == index_of("gtaxllte"));
+	CHECK(ipc_device_match(NULL, wifi, sizeof(wifi)) == -1);
 	/* Without the trailing NUL (a short read) */
 	CHECK(ipc_device_match(NULL, a3, sizeof(a3) - 1) ==
 	      index_of("a3y17lte"));

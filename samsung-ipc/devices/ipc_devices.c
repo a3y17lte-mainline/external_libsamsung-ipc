@@ -67,6 +67,12 @@ static const char *const a3y17lte_firmware_partitions[] = {
 	NULL
 };
 
+/* Galaxy Tab A 10.1 2016 LTE (SM-T585, Exynos 7870, Shannon 315) */
+static const char *const gtaxllte_compatibles[] = {
+	"samsung,gtaxllte",
+	NULL
+};
+
 struct ipc_device_desc ipc_devices[] = {
 	{
 		.name = "herolte",
@@ -82,6 +88,15 @@ struct ipc_device_desc ipc_devices[] = {
 		.compatibles = a3y17lte_compatibles,
 		.firmware_partitions = a3y17lte_firmware_partitions,
 		/* The mainline kernel's packet data channels 10-24 */
+		.gprs_iface_prefix = "rmnet",
+		.gprs_iface_count = 15,
+		.nv_data_specs = NV_DATA_SPECS(0x100000),
+	},
+	{
+		.name = "gtaxllte",
+		.compatibles = gtaxllte_compatibles,
+		/* The same partition on the same storage controller */
+		.firmware_partitions = a3y17lte_firmware_partitions,
 		.gprs_iface_prefix = "rmnet",
 		.gprs_iface_count = 15,
 		.nv_data_specs = NV_DATA_SPECS(0x100000),
